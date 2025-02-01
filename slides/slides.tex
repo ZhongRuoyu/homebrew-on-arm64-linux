@@ -1,0 +1,170 @@
+% \PassOptionsToClass{handout}{beamer}
+\documentclass[aspectratio=169]{beamer}
+
+\title{Homebrew on ARM64 Linux}
+\author{Ruoyu Zhong (@ZhongRuoyu)}
+\date{1 February 2025}
+
+\begin{document}
+
+\begin{frame}
+\begin{center}
+\includegraphics[height=0.25\textheight]{assets/linuxbrew.png}
+\end{center}
+\vspace{-1cm}
+\titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{About myself}
+\begin{itemize}
+\pause
+\item Student at School of Computing, National University of Singapore, \\
+specialising in Infocomm Security
+\pause
+\item Homebrew maintainer since 2023
+\pause
+\item Raspberry Pi user since 2020, always wanted to run Homebrew on it
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{What is Homebrew?}
+\begin{itemize}
+\pause
+\item The Missing Package Manager for macOS (or Linux)
+\pause
+\begin{itemize}
+\item macOS: x86-64 (64-bit Intel) and ARM64 (Apple Silicon)
+\item Linux: x86-64
+\end{itemize}
+\end{itemize}
+\bigskip
+\pause
+\begin{center}
+\Large Homebrew is not officially supported on ARM64 Linux!
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Why use Homebrew on ARM64 Linux?}
+\begin{itemize}
+\pause
+\item To install up-to-date software packages that are not available from the
+distro's package manager
+\pause
+\item To install software packages without root privileges
+\pause
+\item You like Homebrew like I do
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{What are needed to run Homebrew on ARM64 Linux?}
+\pause
+\begin{itemize}
+\item Curl and Git
+\item Build tools that support building software from source, \\
+e.g., Make and GCC
+\item Ruby
+\end{itemize}
+\smallskip
+For more information, see \url{https://docs.brew.sh/Homebrew-on-Linux}
+\end{frame}
+
+\begin{frame}
+\frametitle{Installing Ruby for Homebrew may not be straightforward!}
+\begin{itemize}
+\pause
+\item Needs to match Homebrew's version requirement (updated somewhat
+frequently)
+\pause
+\item May require building from source (e.g., using a Ruby version manager like
+rbenv)
+\pause
+\item For officially supported platforms, Homebrew provides Portable Ruby so
+that you don't have to build Ruby yourself
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Homebrew Portable Ruby}
+\begin{itemize}
+\pause
+\item Homebrew's build of Ruby that can be installed and run from anywhere on
+the filesystem, designed for use internally to Homebrew
+\pause
+\item Available for macOS and x86-64 Linux, but not for ARM64 Linux... \\
+\pause
+But good news: we're on it now!
+\item Thanks to GitHub Actions' new ARM64 Linux runners, we can now build
+Portable Ruby for ARM64 Linux too
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Is Homebrew fully functional on ARM64 Linux now?}
+\begin{itemize}
+\pause
+\item Yes: you should be able to use Homebrew mostly without issues (like I do)
+\pause
+\item No: there are no bottles (pre-built binary packages) for the platform yet
+so everything has to be built from source
+\begin{itemize}
+\pause
+\item Build failures are very possible due to complexities in software
+environments \\
+(It worked on my machine last week!?)
+\pause
+\item Pull requests to fix build failures are welcome (as long as reasonable)
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Work needed to make bottles available for ARM64 Linux}
+\begin{itemize}
+\pause
+\item glibc bootstrapping: Homebrew's bottles are built against the glibc from
+CI (currently glibc 2.35) so we need to support bootstrapping that glibc on
+older systems
+\begin{itemize}
+\item For more information, see \url{https://docs.brew.sh/Linux-CI}
+\end{itemize}
+\pause
+\item Build and test all packages for ARM64 Linux
+\begin{itemize}
+\item Requires more CI capacity and even more maintainer efforts
+\item May (or may not) eventually happen, but not on the plan yet
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{What's next?}
+\begin{itemize}
+\pause
+\item While not officially supported, Homebrew on ARM64 Linux is already very
+much possible
+\pause
+\item Work is still being done to improve the experience
+\pause
+\begin{itemize}
+\item But please don't expect official, first-class support soon!
+\end{itemize}
+\pause
+\item Pull requests are welcome!
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+\vfill
+\begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+\usebeamerfont{title}\insertsectionhead\par
+Thank you!
+\end{beamercolorbox}
+\vfill
+\end{frame}
+
+\end{document}
